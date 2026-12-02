@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q anti-ghost-totem.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - run: gradle build
+        working-directory: anti-ghost-totem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anti-ghost-totem
+          path: anti-ghost-totem/build/libs/*.jar
